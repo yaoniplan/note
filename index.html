@@ -22202,6 +22202,7 @@ hint: See the &#39;Note about fast-forwards&#39; in &#39;git push --help&#39; fo
 <li><code>dotfiles rm --cached ~/.local/bin/openMyWebsite.sh</code> # Untrack a newly added file after using git add</li>
 <li><code>git diff --cached</code> # Display the difference after using git add<ul>
 <li><code>git diff e869181..8b825a6</code> # After using git commit</li>
+<li><code>HEAD^</code> # Compare with the previous commit</li>
 <li><code> -- backend/workers.js</code> # Use <code>--</code> to treat <code>backend/workers.js</code> as a file, not as a branch or tag name</li>
 </ul>
 </li>
@@ -22261,6 +22262,7 @@ hint: See the &#39;Note about fast-forwards&#39; in &#39;git push --help&#39; fo
 <li><code>dotfiles push git@192.168.10.100:/var/git/dotfiles.git development</code> # Push to a specific remote URL</li>
 <li><code>git show 97671e3:index.html</code> # Show the last committed complete content of a file<ul>
 <li><code>dotfiles show HEAD:.local/bin/archive.sh &gt; /tmp/archive.sh.old</code> # Test the pre-modified version</li>
+<li><code>dotfiles show HEAD index.html</code> # Compare with the previous commit</li>
 </ul>
 </li>
 <li><code>git restore .config/i3/config</code> # Discard changes of the file<ul>
