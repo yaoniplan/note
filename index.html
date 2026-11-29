@@ -1037,6 +1037,7 @@ swayimg.text.visible = false
 <li><code>f</code> # full screen</li>
 <li><code>t</code> # Text information</li>
 <li><code>-</code> # Zoom -10 (Opposite: <code>=</code>)</li>
+<li><code>nix profile add nixpkgs#swayimg</code> # Install dependencies</li>
 </ul>
 </li>
 <li><em><strong>References</strong></em><ul>
@@ -4560,8 +4561,9 @@ Documentation=https://sing-box.sagernet.org
 After=network.target nss-lookup.target network-online.target
 
 [Service]
-CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
-AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+# Add `CAP_DAC_OVERRIDE` to solve the problem `open cache.db: permission denied`
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE
 ExecStart=/usr/local/bin/sing-box -D /home/yaoniplan/.config/sing-box/ -C /home/yaoniplan/.config/sing-box/ run
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
@@ -7730,7 +7732,7 @@ document.querySelector(&#39;video&#39;).playbackRate = 2.5;
 <li><code>.name</code> # Access the <code>name</code> field of each object in the <code>content</code> array</li>
 </ul>
 </li>
-<li><code>nix profile install nixpkgs#jq</code> # Install dependencies</li>
+<li><code>nix profile add nixpkgs#jq</code> # Install dependencies</li>
 <li>Because to extract the value of the <code>content</code> key from the JSON response.</li>
 </ul>
 </li>
@@ -9171,7 +9173,7 @@ for tips on effectively exporting YouTube cookies
 </ul>
 </li>
 <li><code>&quot;</code> # Enclose in quotes if URL contains special characters (e.g. <code>&amp;</code>)</li>
-<li><code>nix shell nixpkgs#yt-dlp</code> # Install dependencies</li>
+<li><code>uv tool install yt-dlp</code> # Install dependencies</li>
 </ul>
 </li>
 <li><em><strong>References</strong></em><ul>
@@ -11608,7 +11610,7 @@ https://m.youtube.com/watch?v=dhu9INl2KOg # Use filter
 <li><code>Enable Wi-Fi / Disable Cellular Data</code> # When need local area network</li>
 <li><code>How much is 1699 dollars in Chinese Yuan?</code> # Convert Dollars to Chinese Yuan (Exchange rate) <code>What&#39;s 100 Euros in Dollars</code></li>
 <li><code>What is the current time</code> # Get time when watching video</li>
-<li><code>What is the current battery</code> # Get battery When watching video</li>
+<li><code>What&#39;s my battery [level/percentage]</code> # Get battery When watching video</li>
 <li><code>Enable flashlight</code> # Light the way in dark environment</li>
 <li><code>Disable flashlight</code> # Turn off it</li>
 </ul>
@@ -17762,7 +17764,10 @@ git push origin master
 <ul>
 <li><h4>Use &quot;diff&quot;</h4>
 <ul>
-<li><code>diff -qr --exclude={.venv,__pycache__} /mnt/isoFile/src/com/ ~/.local/src/com/</code> # Compare two directory trees</li>
+<li><code>diff -qr /mnt/isoFile/src/com/ ~/.local/src/com/</code> # Compare two directory trees<ul>
+<li><code>--exclude={.venv,__pycache__}</code> # Exclude these files</li>
+</ul>
+</li>
 <li><code>diff countTheNumberOfVowelsAndConsonants.c testCountTheNumberOfVowelsAndConsonants.c</code></li>
 </ul>
 </li>
@@ -20928,7 +20933,7 @@ version for the right syntax to use near
 <li><h4>Use &quot;base64&quot;</h4>
 <ul>
 <li><code>echo &quot;data:image/svg+xml;base64,$(base64 -w 0 icon.svg)&quot; | wl-copy</code> # Output SVG as Base64 with no line breaks</li>
-<li><code>echo &quot;b3ViV1lmMmtCcQ==&quot; | base64 --decode</code></li>
+<li><code>echo &quot;b3ViV1lmMmtCcQ==&quot; | base64 --decode</code> # Decode</li>
 </ul>
 </li>
 <li><em><strong>Notes</strong></em><ul>
@@ -21004,17 +21009,21 @@ crontab: &quot;/usr/bin/vi&quot; exited with status 127
 <ul>
 <li><h4>Use &quot;tree&quot;</h4>
 <ul>
-<li><code>tree -L 2 .</code></li>
+<li><code>tree -L 2 .</code><ul>
+<li><code>-a</code> # All (Even hidden ones)</li>
+</ul>
+</li>
 </ul>
 </li>
 <li><em><strong>Notes</strong></em><ul>
 <li><code>tree -L 1 {01..10}</code></li>
 <li><code>-L</code> # Level</li>
 <li><code>.</code> # Your directory</li>
-<li><code>nix profile install nixpkgs#tree</code> # Install dependencies</li>
+<li><code>nix profile add nixpkgs#tree</code> # Install dependencies</li>
 </ul>
 </li>
 <li><em><strong>References</strong></em><ul>
+<li><code>curl cheat.sh/tree</code></li>
 <li><code>man tree</code></li>
 </ul>
 </li>
@@ -22342,6 +22351,7 @@ Please make sure you have the correct access rights and the repository exists
 </li>
 </ul>
 </li>
+<li><code>nix profile add nixpkgs#git</code> # Install dependencies</li>
 </ul>
 </li>
 <li><em><strong>References</strong></em><ul>
@@ -24956,7 +24966,7 @@ div &gt; .vimiumHintMarker &gt; .matchingCharacter {
 <li>Click the Edit icon to set <code>command A</code> shorcut key you want (e.g. <code>Ctrl + Shift + F</code>)</li>
 </ul>
 </li>
-<li>Volumn control<ul>
+<li>Volume control<ul>
 <li>Audio Effects selection - gain - 1.5</li>
 <li>Adjust the video&#39;s volume slider to change the default volume</li>
 <li><a href="https://github.com/polywock/globalSpeed/issues/196#issuecomment-1109283484">https://github.com/polywock/globalSpeed/issues/196#issuecomment-1109283484</a></li>
@@ -29291,9 +29301,12 @@ XMODIFIERS=@im=fcitx //添加这一行
 </code></pre>
 </li>
 <li></li>
-<li><h4>Use &quot;arch-chroot&quot; in Arch Linux on btrfs</h4>
+<li><h4>Use &quot;arch-chroot&quot;</h4>
 <ul>
-<li><code>mount /dev/sda2 /mnt -o subvol=/@</code></li>
+<li><code>mount /dev/sda2 /mnt</code> # On xfs<ul>
+<li><code>-o subvol=/@</code> # On btrfs</li>
+</ul>
+</li>
 <li><code>arch-chroot /mnt</code></li>
 </ul>
 </li>
@@ -29303,11 +29316,14 @@ XMODIFIERS=@im=fcitx //添加这一行
 <li><code>umount /mnt</code> # Unmount the filesystem</li>
 </ul>
 </li>
+<li>Because to rescue the operating system using an Arch Linux Live USB.</li>
 </ul>
 </li>
 <li><em><strong>References</strong></em><ul>
-<li><code>lsblk</code></li>
-<li><code>fdisk -l</code></li>
+<li><code>lsblk</code> # Get disk partition (e.g. <code>/dev/sda2</code>)<ul>
+<li><code>--fs</code> # Get filesystem type (e.g. <code>xfs</code>)</li>
+</ul>
+</li>
 <li><a href="https://forum.endeavouros.com/t/chroot-into-a-btrfs-uefi-system-from-live-media/15986/3">https://forum.endeavouros.com/t/chroot-into-a-btrfs-uefi-system-from-live-media/15986/3</a></li>
 <li>Artificial intelligence</li>
 </ul>
@@ -29730,6 +29746,22 @@ Q: 怎么用？<br>A: 3e5<br>(3e5=3*$10^5$)<br>参考资料<br><a href="https://
 <li>三击(中键)</li>
 </ol>
 </li>
+<li><h4>Use &quot;which&quot;</h4>
+<ul>
+<li><code>which jq</code> # Get the full path of the command</li>
+</ul>
+</li>
+<li><em><strong>Notes</strong></em><ul>
+<li><code>nix profile add nixpkgs#which</code> # Install dependencies</li>
+</ul>
+</li>
+<li><em><strong>References</strong></em><ul>
+<li>Artificial intelligence</li>
+</ul>
+</li>
+</ul>
+<hr>
+<ul>
 <li><h4>Use &quot;readlink&quot;</h4>
 <ul>
 <li><code>readlink $(which tree)</code> # Read the hard link</li>

@@ -43,11 +43,11 @@
 - 光阴之外 S01E36
 - 牧神记 S01E95
 - 仙逆 158
-- 武神主宰 689 ani
-- Against the Sky Supreme / 逆天至尊 544
+- 武神主宰 693
+- Against the Sky Supreme / 逆天至尊 546 ani
 
 ### "comic"
-- 这一世我要开后宫 #NSFW Chapter 5
+- 这一世我要开后宫 #NSFW Chapter 13
 - 一不小心，名垂千史 Chapter 1
 - 末日物流中心 Chapter 1
 - 我欲封天 Chapter 26
@@ -197,7 +197,7 @@
 
 ### "novel"
 - 无极！ - 吃红薯不
-- 苟在初圣魔门当人材 - 鹤守月满池
+- 苟在初圣魔门当人材 - 鹤守月满池 #NSFW
 - 蛊真人 - 蛊真人
 - 我只想安静的做个苟道中人 - 爆炸小拿铁 #NSFW 第二卷 第419章 大逆不道！ nov
 - 乱世书 - 姬叉 #NSFW Chapter 286
